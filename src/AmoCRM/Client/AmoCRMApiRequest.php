@@ -36,7 +36,7 @@ class AmoCRMApiRequest
     public const CONNECT_TIMEOUT = 5;
     public const REQUEST_TIMEOUT = 20;
     //TODO Do not forget to change this on each release
-    public const LIBRARY_VERSION = '1.17.0';
+    public const LIBRARY_VERSION = '1.17.1';
     public const USER_AGENT = 'amoCRM-API-Library/' . self::LIBRARY_VERSION;
 
     public const SUCCESS_STATUSES = [
@@ -680,10 +680,11 @@ class AmoCRMApiRequest
 
         $headers['User-Agent'] = $this->getUserAgent();
         $headers['X-Library-Version'] = self::LIBRARY_VERSION;
-        $headers['X-Client-UUID'] = $this->oAuthClient->getOAuthProvider()->getClientId();
+        $headers['X-Client-UUID'] = (string) $this->oAuthClient->getOAuthProvider()->getClientId();
 
         if (!is_null($this->contextUserId)) {
-            $headers['X-Context-User-ID'] = $this->contextUserId;
+            // Guzzle 8 only accepts string header values.
+            $headers['X-Context-User-ID'] = (string) $this->contextUserId;
         }
 
         return $headers;
